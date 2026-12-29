@@ -323,6 +323,130 @@
     .tile:hover:not(.active) { background: var(--fill-strong); }
   }
 
+  /* ---------- Step badges ---------- */
+  .step-bar { display: flex; align-items: center; gap: 8px; padding: 2px 4px 0; }
+  .step-bar-title { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    height: 21px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .045em;
+    line-height: 1;
+  }
+  .sec-title .step-badge { margin-right: 6px; vertical-align: 1px; }
+
+  /* ---------- Visual guide images ---------- */
+  .compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cmp-card {
+    position: relative;
+    border: 0;
+    padding: 0;
+    background: var(--card);
+    color: var(--text);
+    border-radius: 18px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    transition: transform 120ms ease-out, outline-color 150ms ease-out;
+  }
+  .cmp-card.active { outline-color: var(--key); }
+  .cmp-card.active .cmp-name { color: var(--brand); }
+  .cmp-img { display: block; aspect-ratio: 1 / 1; overflow: hidden; background: var(--fill); }
+  .cmp-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 240ms ease-out; }
+  .cmp-chip {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(10, 40, 30, .72);
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .cmp-card.active .cmp-chip { background: var(--key); color: var(--on-key); }
+  .cmp-body { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px 12px; }
+  .cmp-name { font-size: 15px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+  .cmp-sub { font-size: 12px; line-height: 1.4; color: var(--quiet); }
+  @media (hover: hover) {
+    .cmp-card:hover:not(.active) { transform: translateY(-1px); }
+    .cmp-card:hover:not(.active) .cmp-img img { transform: scale(1.035); }
+  }
+
+  .mini-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mini-card { background: var(--fill); border-radius: 14px; padding: 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .mini-img { display: block; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; background: #ECEFED; }
+  .mini-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .mini-text { display: flex; flex-direction: column; gap: 1px; padding: 0 2px 2px; min-width: 0; }
+  .mini-name { font-size: 13.5px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.3; }
+  .mini-sub { font-size: 11.5px; line-height: 1.4; color: var(--quiet); }
+
+  .tile.has-thumb { flex-direction: row; justify-content: flex-start; align-items: center; gap: 10px; padding: 8px 12px 8px 8px; min-height: 68px; }
+  .tile-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tile-thumb {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border-radius: 11px;
+    overflow: hidden;
+    background: var(--card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tile-thumb svg { width: 24px; height: 24px; color: var(--brand); }
+  .tile.active .tile-thumb { box-shadow: 0 0 0 2px rgba(255, 255, 255, .38); }
+  .wall-grid { grid-template-columns: 1fr; }
+  .tile .t-note { font-size: 11.5px; line-height: 1.35; color: var(--quiet); }
+  .tile.active .t-note { color: var(--on-key); opacity: .74; }
+  .hint.tip { color: var(--text); font-weight: 600; }
+
+  .eq-thumb {
+    width: 52px;
+    height: 52px;
+    flex: 0 0 auto;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #ECEFED;
+  }
+  .eq-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ex-thumb {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--card);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand);
+  }
+  .ex-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ex-thumb svg { width: 20px; height: 20px; }
+  .check-row.has-thumb .check-left { gap: 8px; }
+
+  @media (prefers-color-scheme: dark) {
+    .cmp-img, .mini-img, .tile-thumb, .eq-thumb { background: #1B2A23; }
+    .cmp-img img, .mini-img img, .tile-thumb img, .eq-thumb img, .ex-thumb img { filter: brightness(.9); }
+    .ex-thumb { background: var(--fill-strong); }
+  }
+
   /* ---------- Stepper rows ---------- */
   .list { display: flex; flex-direction: column; gap: 8px; }
   .row {
@@ -335,7 +459,7 @@
     justify-content: space-between;
     gap: 10px;
   }
-  .row-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-info { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
   .row-name { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
   .row-name .row-price { color: var(--quiet); font-weight: 600; font-size: 12.5px; margin-left: 2px; white-space: nowrap; }
   .row-sub { font-size: 12px; color: var(--quiet); line-height: 1.35; }
@@ -597,6 +721,8 @@
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-wall" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M5 15h14M10 3v6M14 9v6M10 15v6"/></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 6 2 12 8 18"/><polyline points="16 6 22 12 16 18"/><line x1="2" y1="12" x2="22" y2="12"/></symbol>
 </svg>
 
 <div class="wrap">
@@ -637,6 +763,10 @@
 
   <div class="layout">
     <div class="col-main">
+      <div class="step-bar">
+        <span class="step-badge" data-step>STEP 1</span>
+        <span class="step-bar-title">시공 방식</span>
+      </div>
       <div class="seg" role="group" aria-label="시공 방식">
         <button type="button" data-mode="drill" class="active" aria-pressed="true">타공 설치</button>
         <button type="button" data-mode="nodrill" aria-pressed="false">무타공 설치</button>
@@ -644,9 +774,29 @@
       </div>
       <p class="mode-desc" id="modeDesc"></p>
 
+      <div class="compare" aria-label="타공 · 무타공 시각 비교">
+        <button type="button" class="cmp-card active" data-mode="drill" aria-pressed="true">
+          <span class="cmp-img"><img src="images/guide-drill.jpg" width="640" height="640" alt="콘크리트 벽에 금속 브라켓을 나사로 고정해 벽걸이TV를 설치한 모습" loading="eager" fetchpriority="high" decoding="async"></span>
+          <span class="cmp-chip">구멍 뚫어 고정</span>
+          <span class="cmp-body">
+            <span class="cmp-name">타공 설치</span>
+            <span class="cmp-sub">벽에 구멍을 뚫어 단단히 고정 · 39,000원~</span>
+          </span>
+        </button>
+        <button type="button" class="cmp-card" data-mode="nodrill" aria-pressed="false">
+          <span class="cmp-img"><img src="images/guide-nodrill.jpg" width="640" height="640" alt="대리석 아트월에 구멍 없이 무타공 브라켓으로 거치한 벽걸이TV" loading="eager" decoding="async"></span>
+          <span class="cmp-chip">구멍 없이 거치</span>
+          <span class="cmp-body">
+            <span class="cmp-name">무타공 설치</span>
+            <span class="cmp-sub">전용 브라켓으로 깔끔하게 · 259,000원~</span>
+          </span>
+        </button>
+      </div>
+      <p class="hint cmp-hint">카드를 누르면 위 시공 방식이 바로 바뀌어요. 무타공은 작은 네모 장비 2대·상하 각도 브라켓·랜선 매립이 기본 포함돼요.</p>
+
       <section class="card" id="sizeCard">
         <div class="sec-head">
-          <h2 class="sec-title" id="sizeTitle">TV 크기</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 2</span><span id="sizeTitle">TV 크기</span></h2>
           <span class="sec-note" id="sizeNote">콘크리트 벽 · 브라켓 보유 기준</span>
         </div>
         <div class="grid" id="sizeGrid"></div>
@@ -655,17 +805,34 @@
 
       <section class="card" id="wallCard">
         <div class="sec-head">
-          <h2 class="sec-title">벽면</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 3</span>벽면 재질</h2>
           <span class="sec-note" id="wallNote">타공 추가금</span>
         </div>
-        <div class="grid" id="wallGrid"></div>
+        <div class="grid wall-grid" id="wallGrid"></div>
+        <p class="hint tip" id="wallTip">대리석·타일·우드로 마감된 벽이면 ‘아트월·대리석·타일·석고보드·나무’를 골라 주세요.</p>
         <p class="hint">벽 종류가 헷갈리면 상담할 때 사진과 함께 확인해 드려요.</p>
       </section>
 
       <section class="card" id="bracketCard">
         <div class="sec-head">
-          <h2 class="sec-title">TV 브라켓</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 4</span>TV 브라켓</h2>
           <span class="sec-note">브라켓 없을 때 구매 설치</span>
+        </div>
+        <div class="mini-compare" aria-label="브라켓 종류 비교">
+          <div class="mini-card">
+            <span class="mini-img"><img src="images/guide-bracket-tilt.jpg" width="560" height="560" alt="위아래로만 각도 조절하는 상하(틸트)형 벽걸이 브라켓" loading="lazy" decoding="async"></span>
+            <span class="mini-text">
+              <span class="mini-name">상하(틸트)형</span>
+              <span class="mini-sub">위·아래로만 각도 조절</span>
+            </span>
+          </div>
+          <div class="mini-card">
+            <span class="mini-img"><img src="images/guide-bracket-full.jpg" width="560" height="560" alt="벽에서 앞으로 나와 상하좌우로 회전하는 상하좌우(풀모션) 관절형 브라켓" loading="lazy" decoding="async"></span>
+            <span class="mini-text">
+              <span class="mini-name">상하좌우(풀모션)형</span>
+              <span class="mini-sub">앞으로 당기고 좌우 회전까지</span>
+            </span>
+          </div>
         </div>
         <div class="grid" id="bracketGrid"></div>
         <p class="hint">TV에 들어 있던 브라켓이 있으면 ‘브라켓 보유’를, 없으면 TV 크기에 맞는 브라켓을 선택해 주세요.</p>
@@ -673,7 +840,7 @@
 
       <section class="card" id="equipCard">
         <div class="sec-head">
-          <h2 class="sec-title">장비 숨김</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 5</span>장비 숨김</h2>
           <span class="sec-note" id="equipNote">개당 추가금</span>
         </div>
         <div class="list" id="equipList"></div>
@@ -681,7 +848,7 @@
 
       <section class="card" id="wireCard">
         <div class="sec-head">
-          <h2 class="sec-title">선 숨김 (매립)</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 6</span>선 숨김 (매립)</h2>
           <span class="sec-note" id="wireNote">필요할 때 선택</span>
         </div>
         <div class="grid" id="wireGrid"></div>
@@ -690,7 +857,7 @@
 
       <section class="card" id="extraCard">
         <div class="sec-head">
-          <h2 class="sec-title">그 밖의 추가 시공</h2>
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 7</span>추가 시공</h2>
           <span class="sec-note">여러 개 선택 가능</span>
         </div>
         <div class="list" id="extraList"></div>
@@ -842,6 +1009,38 @@
       { id: 'led_buy', label: 'LED시계(루나리스) 구매 설치', price: 150000 },
       { id: 'move_rm', label: '집 안 내 이동 철거', price: 20000 }
     ]
+  };
+
+  /* ------------------------------------------------------------------
+     이미지 경로 · 옵션별 가이드 썸네일
+     (단독 실행용 파일에서는 window.TVBUGS_IMG 맵에 내장 이미지를 넣어 사용)
+     ------------------------------------------------------------------ */
+  var EMBED_IMG = (typeof window !== 'undefined' && window.TVBUGS_IMG) ? window.TVBUGS_IMG : null;
+  function imgUrl(name) { return (EMBED_IMG && EMBED_IMG[name]) ? EMBED_IMG[name] : 'images/' + name; }
+  function imgTag(name, size, alt, lazy) {
+    return '<img src="' + imgUrl(name) + '" width="' + size + '" height="' + size + '" alt="' + esc(alt || '') + '"' +
+      (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+  }
+
+  var WALL_VISUAL = {
+    w_conc: { img: 'guide-wall-concrete.jpg', note: '일반 아파트·주택 벽 대부분' },
+    w_special: { img: 'guide-wall-artwall.jpg', note: '대리석·타일·우드 등으로 마감된 벽' },
+    nw_norm: { img: 'guide-wall-concrete.jpg', note: '콘크리트·벽지 등 일반 벽면' },
+    nw_fake: { icon: 'wall', note: '얇은 칸막이 벽' },
+    nw_outlet: { img: 'guide-wall-outlet.jpg', note: '콘센트가 벽 아래쪽에 있을 때' }
+  };
+  var EQUIP_VISUAL = {
+    small: { img: 'guide-eq-small.jpg', alt: '작은 네모 장비 (셋탑박스·공유기)' },
+    big: { img: 'guide-eq-big.jpg', alt: '큰 네모 장비 (게임기·원커넥터)' },
+    ai: { img: 'guide-eq-ai.jpg', alt: 'AI 셋탑 (지니·누구·클로바)' }
+  };
+  var EXTRA_VISUAL = {
+    sb_conc: { img: 'guide-soundbar.jpg', alt: 'TV 아래 벽면에 설치한 사운드바' },
+    sb_tile: { img: 'guide-soundbar.jpg', alt: 'TV 아래 벽면에 설치한 사운드바' },
+    sb_buy: { img: 'guide-soundbar.jpg', alt: 'TV 아래 벽면에 설치한 사운드바' },
+    led_own: { img: 'guide-ledclock.jpg', alt: '벽면에 전선 없이 매립된 LED 벽시계' },
+    led_buy: { img: 'guide-ledclock.jpg', alt: '벽면에 전선 없이 매립된 LED 벽시계' },
+    move_rm: { icon: 'move', alt: '' }
   };
 
   var MODE_LABEL = { drill: '타공 설치', nodrill: '무타공 설치', solo: '단독 작업' };
@@ -1178,19 +1377,23 @@
   var lastTotalKey = '';
   var copyButtons = ['btnCopyHero', 'btnCopyQuote', 'btnCopyBar'];
 
-  function tileHtml(attr, it, active, sub, extraClass) {
-    return '<button type="button" class="tile' + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '') + '" ' +
+  function tileHtml(attr, it, active, sub, extraClass, thumb, note) {
+    return '<button type="button" class="tile' + (thumb ? ' has-thumb' : '') + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '') + '" ' +
       attr + '="' + it.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
-      '<span class="t-name">' + esc(it.label) + '</span>' +
-      (sub ? '<span class="t-price">' + esc(sub) + '</span>' : '') +
+      (thumb ? '<span class="tile-thumb" aria-hidden="true">' + thumb + '</span>' : '') +
+      '<span class="tile-copy">' +
+        '<span class="t-name">' + esc(it.label) + '</span>' +
+        (sub ? '<span class="t-price">' + esc(sub) + '</span>' : '') +
+        (note ? '<span class="t-note">' + esc(note) + '</span>' : '') +
+      '</span>' +
       '</button>';
   }
 
   function render() {
     var res = calc(state);
 
-    // 시공 방식 탭
-    var tabs = document.querySelectorAll('.seg button');
+    // 시공 방식 탭 (세그먼트 + 타공/무타공 비교 카드)
+    var tabs = document.querySelectorAll('[data-mode]');
     for (var i = 0; i < tabs.length; i++) {
       var isOn = tabs[i].getAttribute('data-mode') === state.mode;
       tabs[i].classList.toggle('active', isOn);
@@ -1216,7 +1419,7 @@
       sizeList = DATA.soloItems; activeSize = state.soloItem;
       sizeNoteText = 'TV 설치 없이 단독 진행';
     }
-    document.getElementById('sizeTitle').textContent = isSolo ? '진행할 작업' : 'TV 크기';
+    document.getElementById('sizeTitle').textContent = isSolo ? '작업 선택' : 'TV 크기';
     document.getElementById('sizeNote').textContent = sizeNoteText;
 
     var customSelected = false;
@@ -1240,14 +1443,20 @@
     var wallList = state.mode === 'nodrill' ? DATA.nodrillWalls : DATA.drillWalls;
     var activeWall = state.mode === 'nodrill' ? state.nodrillWall : state.drillWall;
     document.getElementById('wallNote').textContent = state.mode === 'nodrill' ? '무타공 추가금' : '타공 추가금';
+    document.getElementById('wallTip').textContent = state.mode === 'nodrill'
+      ? '콘센트가 벽 아래쪽(하단)에 있으면 ‘하단 콘센트’, 얇은 칸막이 벽이면 ‘가벽’을 골라 주세요.'
+      : '대리석·타일·우드로 마감된 벽이면 ‘아트월·대리석·타일·석고보드·나무’를 골라 주세요.';
     var wallHtml = '';
     for (var w = 0; w < wallList.length; w++) {
       var wi = wallList[w];
       var wSub;
       if (wi.price === 0) wSub = '기본 (0원)';
       else wSub = plus(wi.price) + (wi.sub ? ' · ' + wi.sub : '');
-      var wWide = (wi.id === 'w_special' || (wallList.length % 2 === 1 && w === wallList.length - 1)) ? ' wide' : '';
-      wallHtml += tileHtml('data-wall', wi, wi.id === activeWall, wSub, wWide);
+      var wv = WALL_VISUAL[wi.id] || {};
+      var wThumb = '';
+      if (wv.img) wThumb = imgTag(wv.img, 280, '', true);
+      else if (wv.icon) wThumb = '<svg aria-hidden="true"><use href="#i-' + wv.icon + '"></use></svg>';
+      wallHtml += tileHtml('data-wall', wi, wi.id === activeWall, wSub, '', wThumb, wv.note || '');
     }
     document.getElementById('wallGrid').innerHTML = wallHtml;
 
@@ -1269,7 +1478,9 @@
       var ei = DATA.equips[e];
       var c = counts[ei.id] || 0;
       var eqSub = ei.sub + (isNodrill && ei.id === 'small' ? ' · 2대까지 기본 포함' : '');
+      var ev = EQUIP_VISUAL[ei.id] || {};
       equipHtml += '<div class="row">' +
+        (ev.img ? '<span class="eq-thumb">' + imgTag(ev.img, 160, ev.alt, true) + '</span>' : '') +
         '<div class="row-info">' +
           '<span class="row-name">' + esc(ei.label) + ' <span class="row-price">+' + fmt(ei.price) + '원/개</span></span>' +
           '<span class="row-sub">' + esc(eqSub) + '</span>' +
@@ -1304,9 +1515,14 @@
     for (var x = 0; x < DATA.extras.length; x++) {
       var xi = DATA.extras[x];
       var on = !!(state.extras && state.extras[xi.id]);
-      extraHtml += '<button type="button" class="check-row' + (on ? ' active' : '') + '" data-extra="' + xi.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      var xv = EXTRA_VISUAL[xi.id] || {};
+      var xThumb = '';
+      if (xv.img) xThumb = '<span class="ex-thumb">' + imgTag(xv.img, 160, xv.alt, true) + '</span>';
+      else if (xv.icon) xThumb = '<span class="ex-thumb" aria-hidden="true"><svg><use href="#i-' + xv.icon + '"></use></svg></span>';
+      extraHtml += '<button type="button" class="check-row has-thumb' + (on ? ' active' : '') + '" data-extra="' + xi.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
         '<span class="check-left">' +
           '<span class="box"><svg class="glyph" aria-hidden="true"><use href="#i-check"></use></svg></span>' +
+          xThumb +
           '<span class="row-name">' + esc(xi.label) + '</span>' +
         '</span>' +
         '<span class="row-price">' + plus(xi.price) + '</span>' +
@@ -1365,6 +1581,15 @@
     // 견적 문구
     lastQuoteText = buildQuoteText(res);
     document.getElementById('quoteText').textContent = lastQuoteText;
+
+    // STEP 번호: 지금 화면에 보이는 단계만 1, 2, 3 … 으로 이어지게
+    var badges = document.querySelectorAll('[data-step]');
+    var stepNo = 0;
+    for (var sb = 0; sb < badges.length; sb++) {
+      if (badges[sb].closest('.hidden')) continue;
+      stepNo++;
+      badges[sb].textContent = 'STEP ' + stepNo;
+    }
   }
 
   /* ------------------------------------------------------------------

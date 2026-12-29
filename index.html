@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0F4C3A" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A1310" media="(prefers-color-scheme: dark)">
+<meta name="description" content="티비벅스 남서울센터 벽걸이TV 설치 견적 계산기. 타공·무타공 설치, 브라켓, 장비 숨김, 선 숨김 옵션을 고르면 예상 금액이 바로 계산돼요.">
+<title>티비벅스 남서울센터 · 벽걸이TV 설치 견적 계산기</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F1F6F3;
+    --card: #FFFFFF;
+    --fill: #F0F4F2;
+    --fill-strong: #E2EBE6;
+    --line: #DFE9E4;
+    --text: #10211B;
+    --quiet: #5D6F67;
+    --faint: #8FA098;
+    --brand: #0F4C3A;
+    --brand-soft: #E2F3EB;
+    --mint: #6FD9AC;
+    --mint-bright: #A7F0D2;
+    --key: #0F4C3A;
+    --on-key: #FFFFFF;
+    --amber: #94580A;
+    --amber-bg: #FDF1CF;
+    --focus: #0F7A57;
+    --shadow: 0 1px 2px rgba(10, 58, 44, .05), 0 8px 22px rgba(10, 58, 44, .07);
+    --hero-shadow: 0 14px 34px rgba(10, 58, 44, .22);
+    --bar-bg: rgba(255, 255, 255, .94);
+    --toast: #0F4C3A;
+    --toast-text: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0A1310;
+      --card: #13201A;
+      --fill: rgba(255, 255, 255, .065);
+      --fill-strong: rgba(255, 255, 255, .13);
+      --line: rgba(255, 255, 255, .09);
+      --text: #EAF2EE;
+      --quiet: #A7B9B0;
+      --faint: #74877D;
+      --brand: #7FE3BC;
+      --brand-soft: rgba(111, 217, 172, .14);
+      --mint: #7FE3BC;
+      --mint-bright: #A7F0D2;
+      --key: #8AE8C2;
+      --on-key: #06251B;
+      --amber: #FCD34D;
+      --amber-bg: rgba(251, 191, 36, .16);
+      --focus: #8AE8C2;
+      --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .22);
+      --hero-shadow: 0 14px 34px rgba(0, 0, 0, .4);
+      --bar-bg: rgba(15, 27, 22, .92);
+      --toast: #8AE8C2;
+      --toast-text: #06251B;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    font-variant-numeric: tabular-nums;
+  }
+  button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { -webkit-appearance: none; appearance: none; cursor: pointer; }
+  a { color: inherit; }
+  h1, h2, p { margin: 0; }
+  .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .glyph { width: 18px; height: 18px; flex: 0 0 auto; }
+  .hidden { display: none !important; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 14px 14px calc(116px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ---------- Header ---------- */
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 2px 2px 0;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .logo { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 13px; }
+  .brand-copy { min-width: 0; }
+  .brand-name {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    color: var(--brand);
+    line-height: 1.25;
+  }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    margin-top: 1px;
+  }
+  .reset-btn {
+    border: 0;
+    background: var(--card);
+    color: var(--quiet);
+    height: 42px;
+    padding: 0 13px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: 0 0 auto;
+    box-shadow: var(--shadow);
+    transition: transform 120ms ease-out;
+  }
+  .reset-btn .glyph { width: 15px; height: 15px; }
+
+  /* ---------- Hero total ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 19px 19px 17px;
+    color: #FFFFFF;
+    background:
+      radial-gradient(130% 120% at 100% 0%, rgba(127, 227, 188, .26) 0%, rgba(127, 227, 188, 0) 48%),
+      linear-gradient(155deg, #11543F 0%, #0B3C2D 55%, #0A3528 100%);
+    box-shadow: var(--hero-shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    right: -56px;
+    top: -76px;
+    border: 1.5px solid rgba(255, 255, 255, .10);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    right: 30px;
+    bottom: -64px;
+    border: 1.5px solid rgba(255, 255, 255, .08);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .hero-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .hero-price { min-width: 0; }
+  .hero-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, .78);
+    margin-bottom: 3px;
+  }
+  .hero-total {
+    font-size: clamp(34px, 8.6vw, 44px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--mint-bright);
+  }
+  .hero-total.bump { animation: bump 280ms ease-out; }
+  @keyframes bump {
+    0% { transform: scale(1); }
+    35% { transform: scale(1.045); }
+    100% { transform: scale(1); }
+  }
+  .hero-unit {
+    font-size: .48em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .82);
+    margin-left: 4px;
+    letter-spacing: 0;
+  }
+  .hero-ask { font-size: .7em; letter-spacing: -0.02em; }
+  .copy-btn {
+    border: 0;
+    background: #FFFFFF;
+    color: #0A3A2C;
+    height: 46px;
+    padding: 0 15px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero-tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .14);
+    color: #FFFFFF;
+    line-height: 1.4;
+  }
+  .hero-foot {
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, .62);
+  }
+
+  /* ---------- Layout ---------- */
+  .layout { display: flex; flex-direction: column; gap: 14px; }
+  .col-main, .col-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  /* ---------- Segmented mode tabs ---------- */
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    background: var(--card);
+    padding: 6px;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+  }
+  .seg button {
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    height: 46px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    padding: 0 4px;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .seg button.active { background: var(--key); color: var(--on-key); }
+  .mode-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--quiet);
+    padding: 0 4px;
+  }
+
+  /* ---------- Card ---------- */
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 10px;
+    flex-wrap: wrap;
+  }
+  .sec-title { font-size: 16px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.3; }
+  .sec-note { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .hint { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+
+  /* ---------- Tiles ---------- */
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .tile {
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    border-radius: 14px;
+    min-height: 58px;
+    padding: 10px 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    transition: transform 120ms ease-out, background 150ms ease-out, color 150ms ease-out;
+  }
+  .tile.active {
+    background: var(--key);
+    color: var(--on-key);
+    box-shadow: 0 4px 12px rgba(10, 58, 44, .18);
+  }
+  .tile .t-name { font-size: 14.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .tile .t-price { font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
+  .tile.active .t-price { color: var(--on-key); opacity: .78; }
+  .tile.wide { grid-column: 1 / -1; }
+  @media (hover: hover) {
+    .tile:hover:not(.active) { background: var(--fill-strong); }
+  }
+
+  /* ---------- Stepper rows ---------- */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row {
+    min-height: 56px;
+    padding: 6px 12px;
+    border-radius: 14px;
+    background: var(--fill);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .row-info { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row-name { font-size: 14px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; }
+  .row-name .row-price { color: var(--quiet); font-weight: 600; font-size: 12.5px; margin-left: 2px; white-space: nowrap; }
+  .row-sub { font-size: 12px; color: var(--quiet); line-height: 1.35; }
+  .stepper { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+  .step-btn {
+    border: 0;
+    background: var(--card);
+    color: var(--text);
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .step-btn:disabled { opacity: .34; cursor: default; }
+  .step-val { min-width: 26px; text-align: center; font-size: 15.5px; font-weight: 800; }
+
+  /* ---------- Check rows ---------- */
+  .check-row {
+    border: 0;
+    background: var(--fill);
+    width: 100%;
+    min-height: 52px;
+    padding: 8px 12px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    transition: transform 120ms ease-out, background 150ms ease-out;
+  }
+  .check-row.active { background: var(--brand-soft); }
+  .check-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .box {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .box .glyph { width: 14px; height: 14px; opacity: 0; stroke-width: 3; }
+  .check-row.active .box { background: var(--key); border-color: var(--key); color: var(--on-key); }
+  .check-row.active .box .glyph { opacity: 1; }
+  .check-row .row-price { font-size: 13px; font-weight: 700; color: var(--quiet); white-space: nowrap; flex: 0 0 auto; }
+  .check-row.active .row-price { color: var(--text); }
+  @media (hover: hover) {
+    .check-row:hover:not(.active) { background: var(--fill-strong); }
+  }
+
+  /* ---------- Notice ---------- */
+  .notice {
+    font-size: 12.5px;
+    line-height: 1.5;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--amber-bg);
+    color: var(--amber);
+    font-weight: 600;
+  }
+
+  /* ---------- Breakdown table ---------- */
+  .bd { width: 100%; border-collapse: collapse; }
+  .bd tr th, .bd tr td { padding: 4px 0; border: 0; vertical-align: baseline; }
+  .bd tr th {
+    text-align: left;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--quiet);
+    line-height: 1.4;
+    padding-right: 12px;
+  }
+  .bd tr td { text-align: right; font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .bd tr.total th, .bd tr.total td { border-top: 1px dashed var(--line); padding-top: 12px; }
+  .bd tr.total th { color: var(--text); font-size: 15.5px; font-weight: 800; }
+  .bd tr.total td { color: var(--brand); font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+  .bd tr.subtotal th, .bd tr.subtotal td { font-size: 13px; }
+
+  /* ---------- Quote preview & buttons ---------- */
+  .preview-box {
+    margin: 0;
+    background: var(--fill);
+    border-radius: 14px;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    -webkit-user-select: text;
+    user-select: text;
+    max-height: 360px;
+    overflow: auto;
+  }
+  .btn-primary {
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    width: 100%;
+    height: 50px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .btn-daangn {
+    background: linear-gradient(135deg, #146A4F 0%, #0F4C3A 70%);
+    color: #FFFFFF;
+    min-height: 52px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 6px 16px rgba(10, 58, 44, .22);
+    transition: transform 120ms ease-out;
+  }
+  .btn-tel {
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    min-height: 48px;
+    padding: 0 16px;
+    border-radius: 14px;
+    font-size: 14.5px;
+    font-weight: 700;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    transition: transform 120ms ease-out;
+  }
+  .promise { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+  .promise li { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.45; color: var(--quiet); }
+  .promise .glyph { width: 17px; height: 17px; margin-top: 1px; color: var(--brand); }
+
+  .footnote {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--quiet);
+    padding: 0 4px;
+  }
+
+  /* ---------- Bottom bar (mobile) ---------- */
+  .bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: var(--bar-bg);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .bb-info { display: flex; flex-direction: column; min-width: 0; }
+  .bb-label { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bb-total { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; color: var(--brand); }
+  .bb-btn {
+    border: 0;
+    background: var(--key);
+    color: var(--on-key);
+    height: 46px;
+    padding: 0 18px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    flex: 0 0 auto;
+    transition: transform 120ms ease-out;
+  }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(94px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(14px);
+    background: var(--toast);
+    color: var(--toast-text);
+    padding: 11px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    max-width: calc(100vw - 32px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+    z-index: 60;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .noscript-bar {
+    margin: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    background: var(--card);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .noscript-bar a { color: var(--brand); font-weight: 700; }
+
+  /* ---------- Desktop ---------- */
+  @media (min-width: 980px) {
+    .wrap { max-width: 1060px; padding: 22px 24px 56px; gap: 16px; }
+    .hero { padding: 24px 26px 22px; gap: 13px; }
+    .hero-label { font-size: 14px; }
+    .hero-foot { font-size: 12.5px; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .card { padding: 20px; gap: 14px; }
+    .bottombar { display: none; }
+    .toast { bottom: 28px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="top-row">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="14" fill="#0F4C3A"/>
+        <rect x="9" y="11" width="30" height="19" rx="3.5" fill="none" stroke="#8FE9C4" stroke-width="2.6"/>
+        <path d="M24 30v6" stroke="#8FE9C4" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M14 38h20" stroke="#8FE9C4" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="24" cy="20.5" r="2" fill="#8FE9C4"/>
+      </svg>
+      <div class="brand-copy">
+        <p class="brand-name">티비벅스 남서울센터</p>
+        <h1 class="brand-title">벽걸이TV 설치 견적 계산기</h1>
+      </div>
+    </div>
+    <button type="button" class="reset-btn" id="btnReset">
+      <svg class="glyph" aria-hidden="true"><use href="#i-reset"></use></svg>
+      초기화
+    </button>
+  </header>
+
+  <section class="hero" aria-label="예상 금액">
+    <div class="hero-main">
+      <div class="hero-price">
+        <p class="hero-label" id="heroLabel">예상 금액 · 타공 설치</p>
+        <p class="hero-total" id="heroTotal">39,000<span class="hero-unit">원</span></p>
+      </div>
+      <button type="button" class="copy-btn" id="btnCopyHero">
+        <svg class="glyph" aria-hidden="true"><use href="#i-copy"></use></svg>
+        <span class="btn-label">견적 복사</span>
+      </button>
+    </div>
+    <div class="hero-tags" id="heroTags"></div>
+    <p class="hero-foot">현장 벽면과 설치 환경을 확인한 뒤 최종 금액이 확정돼요.</p>
+  </section>
+
+  <div class="layout">
+    <div class="col-main">
+      <div class="seg" role="group" aria-label="시공 방식">
+        <button type="button" data-mode="drill" class="active" aria-pressed="true">타공 설치</button>
+        <button type="button" data-mode="nodrill" aria-pressed="false">무타공 설치</button>
+        <button type="button" data-mode="solo" aria-pressed="false">단독 작업</button>
+      </div>
+      <p class="mode-desc" id="modeDesc"></p>
+
+      <section class="card" id="sizeCard">
+        <div class="sec-head">
+          <h2 class="sec-title" id="sizeTitle">TV 크기</h2>
+          <span class="sec-note" id="sizeNote">콘크리트 벽 · 브라켓 보유 기준</span>
+        </div>
+        <div class="grid" id="sizeGrid"></div>
+        <div class="notice hidden" id="sizeNotice">90~100인치 대형 TV는 현장 확인 후 별도 견적으로 안내드려요. 아래 옵션을 함께 선택해 두시면 상담이 빨라져요.</div>
+      </section>
+
+      <section class="card" id="wallCard">
+        <div class="sec-head">
+          <h2 class="sec-title">벽면</h2>
+          <span class="sec-note" id="wallNote">타공 추가금</span>
+        </div>
+        <div class="grid" id="wallGrid"></div>
+        <p class="hint">벽 종류가 헷갈리면 상담할 때 사진과 함께 확인해 드려요.</p>
+      </section>
+
+      <section class="card" id="bracketCard">
+        <div class="sec-head">
+          <h2 class="sec-title">TV 브라켓</h2>
+          <span class="sec-note">브라켓 없을 때 구매 설치</span>
+        </div>
+        <div class="grid" id="bracketGrid"></div>
+        <p class="hint">TV에 들어 있던 브라켓이 있으면 ‘브라켓 보유’를, 없으면 TV 크기에 맞는 브라켓을 선택해 주세요.</p>
+      </section>
+
+      <section class="card" id="equipCard">
+        <div class="sec-head">
+          <h2 class="sec-title">장비 숨김</h2>
+          <span class="sec-note" id="equipNote">개당 추가금</span>
+        </div>
+        <div class="list" id="equipList"></div>
+      </section>
+
+      <section class="card" id="wireCard">
+        <div class="sec-head">
+          <h2 class="sec-title">선 숨김 (매립)</h2>
+          <span class="sec-note" id="wireNote">필요할 때 선택</span>
+        </div>
+        <div class="grid" id="wireGrid"></div>
+        <p class="hint" id="wireHint">전선이 보이지 않게 벽 속으로 매립하는 시공이에요.</p>
+      </section>
+
+      <section class="card" id="extraCard">
+        <div class="sec-head">
+          <h2 class="sec-title">그 밖의 추가 시공</h2>
+          <span class="sec-note">여러 개 선택 가능</span>
+        </div>
+        <div class="list" id="extraList"></div>
+      </section>
+    </div>
+
+    <div class="col-side">
+      <section class="card" id="summaryCard">
+        <div class="sec-head">
+          <h2 class="sec-title">예상 견적 내역</h2>
+          <span class="sec-note">2026년 12월 단가 기준</span>
+        </div>
+        <table class="bd" id="breakdown">
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section class="card" id="quoteCard">
+        <div class="sec-head">
+          <h2 class="sec-title">상담용 견적 문구</h2>
+          <span class="sec-note">복사해서 상담 대화에 붙여넣어 주세요</span>
+        </div>
+        <pre class="preview-box" id="quoteText" tabindex="0"></pre>
+        <button type="button" class="btn-primary" id="btnCopyQuote">
+          <svg class="glyph" aria-hidden="true"><use href="#i-copy"></use></svg>
+          <span class="btn-label">견적 문구 복사하기</span>
+        </button>
+        <p class="hint">보내기 전에 지역(동/아파트)과 희망 날짜·시간을 적어 주세요. (일정은 확정 아니며 기사님과 상담 후 결정)</p>
+      </section>
+
+      <section class="card contact-card">
+        <div class="sec-head">
+          <h2 class="sec-title">상담 · 예약</h2>
+        </div>
+        <a class="btn-daangn" href="https://www.daangn.com/kr/local-profile/5hh1i25edron/" target="_blank" rel="noopener noreferrer">
+          <svg class="glyph" aria-hidden="true"><use href="#i-chat"></use></svg>
+          <span>당근 프로필에서 상담하기</span>
+          <svg class="glyph glyph-end" aria-hidden="true"><use href="#i-external"></use></svg>
+        </a>
+        <a class="btn-tel" href="tel:+821024721646">
+          <svg class="glyph" aria-hidden="true"><use href="#i-phone"></use></svg>
+          <span>전화 상담 010-2472-1646</span>
+        </a>
+        <ul class="promise">
+          <li><svg class="glyph" aria-hidden="true"><use href="#i-shield"></use></svg><span>시공 후 이사 가실 때까지 하자 무상 보증</span></li>
+          <li><svg class="glyph" aria-hidden="true"><use href="#i-clock"></use></svg><span>일요일 정기휴무 · 상담 연중무휴</span></li>
+        </ul>
+      </section>
+
+      <p class="footnote">
+        · 표시된 금액은 2026년 12월 기준 단가로 계산한 예상 금액이에요.<br>
+        · 현장 벽면과 설치 환경을 확인한 뒤 최종 금액이 확정돼요.<br>
+        · 무타공 설치에는 작은 네모 장비 2대 숨김 · 상하 각도 브라켓 · 랜선 매립이 기본 포함돼요.<br>
+        · 시공 후 이사 가실 때까지 하자 무상 보증 · 일요일 정기휴무 · 상담 연중무휴<br>
+        · 티비벅스 남서울센터
+      </p>
+    </div>
+  </div>
+</div>
+
+<div class="bottombar" id="bottombar">
+  <div class="bb-info">
+    <span class="bb-label" id="bbLabel">예상 금액 · 타공 설치</span>
+    <strong class="bb-total" id="bbTotal">39,000원</strong>
+  </div>
+  <button type="button" class="bb-btn" id="btnCopyBar"><span class="btn-label">견적 복사</span></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div class="noscript-bar">
+    견적 계산을 하려면 브라우저의 자바스크립트를 켜 주세요.<br>
+    바로 상담을 원하시면 <a href="https://www.daangn.com/kr/local-profile/5hh1i25edron/" target="_blank" rel="noopener noreferrer">티비벅스 남서울센터 당근 프로필</a>로 문의해 주세요.
+  </div>
+</noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'tvbugs_quote_web_v1';
+  var MAX_COUNT = 10;
+
+  function fmt(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function won(n) { return fmt(n) + '원'; }
+  function plus(n) { return '+' + fmt(n) + '원'; }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     단가 데이터 (2026-12-15 가격표 기준)
+     ------------------------------------------------------------------ */
+  var DATA = {
+    drillSizes: [
+      { id: 'd59', label: '59인치 이하', price: 39000 },
+      { id: 'd69', label: '60~69인치', price: 49000 },
+      { id: 'd79', label: '70~79인치', price: 59000 },
+      { id: 'd89', label: '80~89인치', price: 69000 },
+      { id: 'd100', label: '90~100인치', price: null }
+    ],
+    nodrillSizes: [
+      { id: 'n65', label: '40~65인치', price: 259000 },
+      { id: 'n79', label: '70~79인치', price: 279000 },
+      { id: 'n89', label: '80~89인치', price: 299000 },
+      { id: 'nre', label: '재설치', price: 119000, sub: '티비벅스 고객 한정' },
+      { id: 'n100', label: '90~100인치', price: null }
+    ],
+    soloItems: [
+      { id: 's_wire', label: '선정리 단독', price: 49000, sub: '작은 네모 장비 2대 기준' },
+      { id: 's_remove', label: '철거 단독', price: 49000, sub: 'TV 설치 없이 철거만' }
+    ],
+    drillWalls: [
+      { id: 'w_conc', label: '콘크리트 벽', price: 0 },
+      { id: 'w_special', label: '아트월·대리석·타일·석고보드·나무', price: 20000, short: '특수벽' }
+    ],
+    nodrillWalls: [
+      { id: 'nw_norm', label: '일반 벽', price: 0 },
+      { id: 'nw_fake', label: '가벽', price: 50000, sub: '하단 콘센트 불가', short: '가벽' },
+      { id: 'nw_outlet', label: '하단 콘센트', price: 100000, sub: '가벽 불가', short: '하단 콘센트' }
+    ],
+    brackets: [
+      { id: 'b_none', label: '브라켓 보유', price: 0 },
+      { id: 'b_65ud', label: '40~65인치 상하', price: 30000 },
+      { id: 'b_65full', label: '40~65인치 상하좌우', price: 60000 },
+      { id: 'b_79ud', label: '70~79인치 상하', price: 50000 },
+      { id: 'b_79full', label: '70~79인치 상하좌우', price: 80000 },
+      { id: 'b_100full', label: '80~100인치 상하좌우', price: 120000 },
+      { id: 'b_tcl', label: 'TCL 86~100인치 상하좌우', price: 160000 }
+    ],
+    equips: [
+      { id: 'small', label: '작은 네모 장비', sub: '셋탑박스 · 공유기', price: 10000 },
+      { id: 'big', label: '큰 네모 장비', sub: '닌텐도 · 플스 · 원커넥터', price: 20000 },
+      { id: 'ai', label: 'AI 셋탑', sub: '지니 · 누구 · 클로바', price: 20000 }
+    ],
+    wires: [
+      { id: 'wire_none', label: '없음', price: 0 },
+      { id: 'wire_lan', label: '랜선 매립', price: 20000 },
+      { id: 'wire_both', label: '전기+랜선 매립', price: 60000 }
+    ],
+    extras: [
+      { id: 'sb_conc', label: '사운드바 보유 설치 (콘크리트)', price: 20000 },
+      { id: 'sb_tile', label: '사운드바 보유 설치 (대리석·석고보드)', price: 30000 },
+      { id: 'sb_buy', label: '사운드바 본사 브라켓 구매 설치', price: 50000 },
+      { id: 'led_own', label: 'LED시계 보유 매립', price: 50000 },
+      { id: 'led_buy', label: 'LED시계(루나리스) 구매 설치', price: 150000 },
+      { id: 'move_rm', label: '집 안 내 이동 철거', price: 20000 }
+    ]
+  };
+
+  var MODE_LABEL = { drill: '타공 설치', nodrill: '무타공 설치', solo: '단독 작업' };
+  var MODE_DESC = {
+    drill: '벽에 구멍을 뚫어 브라켓으로 튼튼하게 고정하는 방식이에요. 콘크리트 벽 · 브라켓 보유 기준 금액이에요.',
+    nodrill: '벽에 구멍 없이 전용 브라켓으로 붙이는 방식이에요. 작은 네모 장비 2대 · 상하 각도 브라켓 · 랜선 매립이 기본 포함돼요.',
+    solo: 'TV 설치 없이 선정리나 철거만 진행하는 경우예요.'
+  };
+
+  var DEFAULTS = {
+    mode: 'drill',
+    drillSize: 'd59',
+    nodrillSize: 'n65',
+    soloItem: 's_wire',
+    drillWall: 'w_conc',
+    nodrillWall: 'nw_norm',
+    bracket: 'b_none',
+    eqSmall: 0,
+    eqBig: 0,
+    eqAi: 0,
+    wire: 'wire_none',
+    extras: {}
+  };
+
+  function pick(arr, id) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
+    return arr[0];
+  }
+  function hasId(arr, id) {
+    for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return true;
+    return false;
+  }
+
+  /* ------------------------------------------------------------------
+     상태 저장 · 불러오기 (막혀 있어도 오류 없이 기본값으로 동작)
+     ------------------------------------------------------------------ */
+  function defaultState() {
+    return {
+      mode: DEFAULTS.mode,
+      drillSize: DEFAULTS.drillSize,
+      nodrillSize: DEFAULTS.nodrillSize,
+      soloItem: DEFAULTS.soloItem,
+      drillWall: DEFAULTS.drillWall,
+      nodrillWall: DEFAULTS.nodrillWall,
+      bracket: DEFAULTS.bracket,
+      eqSmall: 0,
+      eqBig: 0,
+      eqAi: 0,
+      wire: DEFAULTS.wire,
+      extras: {}
+    };
+  }
+
+  function readStore() {
+    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+  function writeStore(text) {
+    try { window.localStorage.setItem(STORAGE_KEY, text); } catch (e) {}
+  }
+  function clearStore() {
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+  }
+
+  function clampCount(v) {
+    var n = Math.floor(Number(v));
+    if (!isFinite(n) || n < 0) return 0;
+    if (n > MAX_COUNT) return MAX_COUNT;
+    return n;
+  }
+
+  function loadState() {
+    var s = defaultState();
+    var raw = readStore();
+    if (!raw) return s;
+    var o;
+    try { o = JSON.parse(raw); } catch (e) { return s; }
+    if (!o || typeof o !== 'object') return s;
+    if (o.mode === 'drill' || o.mode === 'nodrill' || o.mode === 'solo') s.mode = o.mode;
+    if (hasId(DATA.drillSizes, o.drillSize)) s.drillSize = o.drillSize;
+    if (hasId(DATA.nodrillSizes, o.nodrillSize)) s.nodrillSize = o.nodrillSize;
+    if (hasId(DATA.soloItems, o.soloItem)) s.soloItem = o.soloItem;
+    if (hasId(DATA.drillWalls, o.drillWall)) s.drillWall = o.drillWall;
+    if (hasId(DATA.nodrillWalls, o.nodrillWall)) s.nodrillWall = o.nodrillWall;
+    if (hasId(DATA.brackets, o.bracket)) s.bracket = o.bracket;
+    if (hasId(DATA.wires, o.wire)) s.wire = o.wire;
+    s.eqSmall = clampCount(o.eqSmall);
+    s.eqBig = clampCount(o.eqBig);
+    s.eqAi = clampCount(o.eqAi);
+    if (o.extras && typeof o.extras === 'object') {
+      for (var i = 0; i < DATA.extras.length; i++) {
+        var id = DATA.extras[i].id;
+        if (o.extras[id] === true) s.extras[id] = true;
+      }
+    }
+    return s;
+  }
+
+  function saveState() {
+    try { writeStore(JSON.stringify(state)); } catch (e) {}
+  }
+
+  var state = loadState();
+
+  /* ------------------------------------------------------------------
+     견적 계산
+     ------------------------------------------------------------------ */
+  function calc(s) {
+    var lines = [];
+    var tags = [];
+    var isCustom = false;
+    var mode = s.mode;
+    var info = { equip: [], extras: [] };
+
+    if (mode === 'drill') {
+      var sz = pick(DATA.drillSizes, s.drillSize);
+      info.size = sz.label;
+      tags.push(sz.label);
+      if (sz.price === null) {
+        isCustom = true;
+        lines.push({ label: '타공 설치 (' + sz.label + ')', text: '별도 문의', amount: 0 });
+      } else {
+        lines.push({ label: '타공 설치 (' + sz.label + ')', text: won(sz.price), amount: sz.price });
+      }
+
+      var w = pick(DATA.drillWalls, s.drillWall);
+      info.wall = w.label;
+      if (w.price > 0) {
+        lines.push({ label: '벽면 추가 · ' + w.label, text: plus(w.price), amount: w.price });
+        tags.push(w.short || w.label);
+      }
+
+      var b = pick(DATA.brackets, s.bracket);
+      info.bracket = b.label;
+      if (b.price > 0) {
+        lines.push({ label: 'TV 브라켓 · ' + b.label, text: plus(b.price), amount: b.price });
+        tags.push(b.label);
+      }
+    } else if (mode === 'nodrill') {
+      var ns = pick(DATA.nodrillSizes, s.nodrillSize);
+      var nsFull = ns.sub ? ns.label + ' · ' + ns.sub : ns.label;
+      info.size = nsFull;
+      tags.push(ns.label);
+      if (ns.price === null) {
+        isCustom = true;
+        lines.push({ label: '무타공 설치 (' + nsFull + ')', text: '별도 문의', amount: 0 });
+      } else {
+        lines.push({ label: '무타공 설치 (' + nsFull + ')', text: won(ns.price), amount: ns.price });
+      }
+
+      var nw = pick(DATA.nodrillWalls, s.nodrillWall);
+      info.wall = nw.sub ? nw.label + ' (' + nw.sub + ')' : nw.label;
+      if (nw.price > 0) {
+        lines.push({ label: '벽면 추가 · ' + info.wall, text: plus(nw.price), amount: nw.price });
+        tags.push(nw.short || nw.label);
+      }
+    } else {
+      var si = pick(DATA.soloItems, s.soloItem);
+      info.size = si.label + ' (' + si.sub + ')';
+      tags.push(si.label);
+      lines.push({ label: si.label + ' (' + si.sub + ')', text: won(si.price), amount: si.price });
+    }
+
+    if (mode !== 'solo') {
+      var freeSmall = mode === 'nodrill' ? 2 : 0;
+
+      if (s.eqSmall > 0) {
+        var charged = Math.max(0, s.eqSmall - freeSmall) * 10000;
+        var lbl = '작은 네모 장비 숨김 × ' + s.eqSmall + (freeSmall > 0 ? ' (2대 기본 포함)' : '');
+        lines.push({ label: lbl, text: charged > 0 ? plus(charged) : '기본 포함', amount: charged });
+        info.equip.push('작은 네모 ' + s.eqSmall + '대');
+        tags.push('작은 네모 ' + s.eqSmall);
+      }
+      if (s.eqBig > 0) {
+        var bigAmt = s.eqBig * 20000;
+        lines.push({ label: '큰 네모 장비 숨김 × ' + s.eqBig, text: plus(bigAmt), amount: bigAmt });
+        info.equip.push('큰 네모 ' + s.eqBig + '대');
+        tags.push('큰 네모 ' + s.eqBig);
+      }
+      if (s.eqAi > 0) {
+        var aiAmt = s.eqAi * 20000;
+        lines.push({ label: 'AI 셋탑 숨김 × ' + s.eqAi, text: plus(aiAmt), amount: aiAmt });
+        info.equip.push('AI 셋탑 ' + s.eqAi + '대');
+        tags.push('AI 셋탑 ' + s.eqAi);
+      }
+
+      var wr = pick(DATA.wires, s.wire);
+      info.wire = wr.id === 'wire_none' ? '없음' : wr.label;
+      if (wr.id === 'wire_lan' && mode === 'nodrill') {
+        lines.push({ label: '랜선 매립 (무타공 기본 포함)', text: '기본 포함', amount: 0 });
+        info.wire = '랜선 매립 (무타공 기본 포함)';
+        tags.push('랜선 매립 포함');
+      } else if (wr.price > 0) {
+        lines.push({ label: wr.label, text: plus(wr.price), amount: wr.price });
+        tags.push(wr.label);
+      }
+    }
+
+    var extraCount = 0;
+    if (s.extras) {
+      for (var i = 0; i < DATA.extras.length; i++) {
+        var ex = DATA.extras[i];
+        if (s.extras[ex.id]) {
+          extraCount++;
+          lines.push({ label: ex.label, text: plus(ex.price), amount: ex.price });
+          info.extras.push(ex.label);
+        }
+      }
+    }
+    if (extraCount > 0) tags.push('추가 시공 ' + extraCount);
+
+    var total = 0;
+    for (var j = 0; j < lines.length; j++) total += lines[j].amount;
+
+    if (isCustom && total > 0) tags.push('선택 옵션 ' + won(total));
+
+    return {
+      mode: mode,
+      modeLabel: MODE_LABEL[mode],
+      isCustom: isCustom,
+      lines: lines,
+      total: total,
+      tags: tags,
+      info: info
+    };
+  }
+
+  /* ------------------------------------------------------------------
+     상담용 견적 문구
+     ------------------------------------------------------------------ */
+  function buildQuoteText(r) {
+    var L = [];
+    L.push('[티비벅스 남서울센터 · 벽걸이TV 설치 예상 견적]');
+    L.push('');
+
+    if (r.mode === 'solo') {
+      L.push('· 진행 작업: ' + r.modeLabel + ' · ' + r.info.size);
+    } else {
+      L.push('· 시공 방식: ' + r.modeLabel);
+      L.push('· TV 크기: ' + r.info.size);
+      L.push('· 벽면: ' + r.info.wall);
+      if (r.mode === 'drill') L.push('· 브라켓: ' + r.info.bracket);
+      L.push('· 장비 숨김: ' + (r.info.equip.length ? r.info.equip.join(', ') : '없음'));
+      L.push('· 선 숨김: ' + r.info.wire);
+    }
+    L.push('· 추가 시공: ' + (r.info.extras.length ? r.info.extras.join(', ') : '없음'));
+    L.push('');
+    L.push('[금액 내역]');
+    for (var i = 0; i < r.lines.length; i++) {
+      L.push('· ' + r.lines[i].label + ': ' + r.lines[i].text);
+    }
+    if (r.isCustom) {
+      if (r.total > 0) L.push('· 선택 옵션 합계: ' + won(r.total));
+      L.push('▶ 예상 금액: 별도 문의 (90~100인치 대형 TV는 현장 확인 후 안내)');
+    } else {
+      L.push('▶ 예상 금액: ' + won(r.total));
+    }
+    L.push('');
+    L.push('※ 현장 벽면과 설치 환경을 확인한 뒤 최종 금액이 확정되며, 현장에서 추가 비용이 발생할 수 있어요.');
+    if (r.mode === 'nodrill') {
+      L.push('※ 무타공 설치에는 작은 네모 장비 2대 숨김 + 상하 각도 브라켓 + 랜선 매립이 기본 포함돼요.');
+    }
+    L.push('※ 시공 후 이사 가실 때까지 하자 무상 보증');
+    L.push('※ 일요일 정기휴무 · 상담 연중무휴');
+    L.push('');
+    L.push('[보내실 내용]');
+    L.push('· 지역(동/아파트):');
+    L.push('· 희망 날짜·시간 (확정 아님 · 기사님과 상담 후 결정):');
+    return L.join('\n');
+  }
+
+  /* ------------------------------------------------------------------
+     복사 (Clipboard API + execCommand 폴백)
+     ------------------------------------------------------------------ */
+  function copyWithTextarea(text) {
+    var ok = false;
+    var ta = null;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '1px';
+      ta.style.height = '1px';
+      ta.style.padding = '0';
+      ta.style.border = '0';
+      ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { ta.setSelectionRange(0, text.length); } catch (e2) {}
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    if (ta && ta.parentNode) ta.parentNode.removeChild(ta);
+    return !!ok;
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      var fallback = function () { resolve(copyWithTextarea(text)); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { resolve(true); }, fallback);
+        } else {
+          fallback();
+        }
+      } catch (e) {
+        fallback();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     토스트
+     ------------------------------------------------------------------ */
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+  }
+
+  /* ------------------------------------------------------------------
+     렌더링
+     ------------------------------------------------------------------ */
+  var lastQuoteText = '';
+  var lastTotalKey = '';
+  var copyButtons = ['btnCopyHero', 'btnCopyQuote', 'btnCopyBar'];
+
+  function tileHtml(attr, it, active, sub, extraClass) {
+    return '<button type="button" class="tile' + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '') + '" ' +
+      attr + '="' + it.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+      '<span class="t-name">' + esc(it.label) + '</span>' +
+      (sub ? '<span class="t-price">' + esc(sub) + '</span>' : '') +
+      '</button>';
+  }
+
+  function render() {
+    var res = calc(state);
+
+    // 시공 방식 탭
+    var tabs = document.querySelectorAll('.seg button');
+    for (var i = 0; i < tabs.length; i++) {
+      var isOn = tabs[i].getAttribute('data-mode') === state.mode;
+      tabs[i].classList.toggle('active', isOn);
+      tabs[i].setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    }
+    document.getElementById('modeDesc').textContent = MODE_DESC[state.mode];
+
+    var isSolo = state.mode === 'solo';
+    document.getElementById('wallCard').classList.toggle('hidden', isSolo);
+    document.getElementById('bracketCard').classList.toggle('hidden', state.mode !== 'drill');
+    document.getElementById('equipCard').classList.toggle('hidden', isSolo);
+    document.getElementById('wireCard').classList.toggle('hidden', isSolo);
+
+    // TV 크기 / 단독 작업
+    var sizeList, activeSize, sizeNoteText;
+    if (state.mode === 'drill') {
+      sizeList = DATA.drillSizes; activeSize = state.drillSize;
+      sizeNoteText = '콘크리트 벽 · 브라켓 보유 기준';
+    } else if (state.mode === 'nodrill') {
+      sizeList = DATA.nodrillSizes; activeSize = state.nodrillSize;
+      sizeNoteText = '작은 네모 2대 + 상하 브라켓 + 랜선 매립 포함';
+    } else {
+      sizeList = DATA.soloItems; activeSize = state.soloItem;
+      sizeNoteText = 'TV 설치 없이 단독 진행';
+    }
+    document.getElementById('sizeTitle').textContent = isSolo ? '진행할 작업' : 'TV 크기';
+    document.getElementById('sizeNote').textContent = sizeNoteText;
+
+    var customSelected = false;
+    var sizeHtml = '';
+    for (var a = 0; a < sizeList.length; a++) {
+      var it = sizeList[a];
+      var subText;
+      if (it.price === null) {
+        subText = '별도 문의';
+        if (it.id === activeSize) customSelected = true;
+      } else {
+        subText = won(it.price) + (it.sub ? ' · ' + it.sub : '');
+      }
+      var wideSize = (it.id === 'd100' || it.id === 'n100') ? ' wide' : '';
+      sizeHtml += tileHtml('data-size', it, it.id === activeSize, subText, wideSize);
+    }
+    document.getElementById('sizeGrid').innerHTML = sizeHtml;
+    document.getElementById('sizeNotice').classList.toggle('hidden', !customSelected);
+
+    // 벽면
+    var wallList = state.mode === 'nodrill' ? DATA.nodrillWalls : DATA.drillWalls;
+    var activeWall = state.mode === 'nodrill' ? state.nodrillWall : state.drillWall;
+    document.getElementById('wallNote').textContent = state.mode === 'nodrill' ? '무타공 추가금' : '타공 추가금';
+    var wallHtml = '';
+    for (var w = 0; w < wallList.length; w++) {
+      var wi = wallList[w];
+      var wSub;
+      if (wi.price === 0) wSub = '기본 (0원)';
+      else wSub = plus(wi.price) + (wi.sub ? ' · ' + wi.sub : '');
+      var wWide = (wi.id === 'w_special' || (wallList.length % 2 === 1 && w === wallList.length - 1)) ? ' wide' : '';
+      wallHtml += tileHtml('data-wall', wi, wi.id === activeWall, wSub, wWide);
+    }
+    document.getElementById('wallGrid').innerHTML = wallHtml;
+
+    // TV 브라켓 (타공 전용)
+    var bracketHtml = '';
+    for (var b = 0; b < DATA.brackets.length; b++) {
+      var bi = DATA.brackets[b];
+      var bWide = (b === DATA.brackets.length - 1) ? ' wide' : '';
+      bracketHtml += tileHtml('data-bracket', bi, bi.id === state.bracket, bi.price === 0 ? '0원' : plus(bi.price), bWide);
+    }
+    document.getElementById('bracketGrid').innerHTML = bracketHtml;
+
+    // 장비 숨김
+    var isNodrill = state.mode === 'nodrill';
+    document.getElementById('equipNote').textContent = isNodrill ? '작은 네모 2대 기본 포함' : '개당 추가금';
+    var counts = { small: state.eqSmall, big: state.eqBig, ai: state.eqAi };
+    var equipHtml = '';
+    for (var e = 0; e < DATA.equips.length; e++) {
+      var ei = DATA.equips[e];
+      var c = counts[ei.id] || 0;
+      var eqSub = ei.sub + (isNodrill && ei.id === 'small' ? ' · 2대까지 기본 포함' : '');
+      equipHtml += '<div class="row">' +
+        '<div class="row-info">' +
+          '<span class="row-name">' + esc(ei.label) + ' <span class="row-price">+' + fmt(ei.price) + '원/개</span></span>' +
+          '<span class="row-sub">' + esc(eqSub) + '</span>' +
+        '</div>' +
+        '<div class="stepper">' +
+          '<button type="button" class="step-btn" data-eq="' + ei.id + '" data-d="-1"' + (c <= 0 ? ' disabled' : '') + ' aria-label="' + esc(ei.label) + ' 줄이기"><svg class="glyph" aria-hidden="true"><use href="#i-minus"></use></svg></button>' +
+          '<span class="step-val">' + c + '</span>' +
+          '<button type="button" class="step-btn" data-eq="' + ei.id + '" data-d="1"' + (c >= MAX_COUNT ? ' disabled' : '') + ' aria-label="' + esc(ei.label) + ' 늘리기"><svg class="glyph" aria-hidden="true"><use href="#i-plus"></use></svg></button>' +
+        '</div>' +
+      '</div>';
+    }
+    document.getElementById('equipList').innerHTML = equipHtml;
+
+    // 선 숨김
+    document.getElementById('wireNote').textContent = isNodrill ? '랜선 매립 기본 포함' : '필요할 때 선택';
+    document.getElementById('wireHint').textContent = isNodrill
+      ? '무타공 설치는 랜선 매립이 기본 포함이라 ‘랜선 매립’을 선택해도 추가금이 없어요.'
+      : '전선이 보이지 않게 벽 속으로 매립하는 시공이에요.';
+    var wireHtml = '';
+    for (var wr = 0; wr < DATA.wires.length; wr++) {
+      var wi2 = DATA.wires[wr];
+      var wrSub;
+      if (wi2.id === 'wire_none') wrSub = '0원';
+      else if (isNodrill && wi2.id === 'wire_lan') wrSub = '기본 포함';
+      else wrSub = plus(wi2.price);
+      wireHtml += tileHtml('data-wire', wi2, wi2.id === state.wire, wrSub, '');
+    }
+    document.getElementById('wireGrid').innerHTML = wireHtml;
+
+    // 추가 시공
+    var extraHtml = '';
+    for (var x = 0; x < DATA.extras.length; x++) {
+      var xi = DATA.extras[x];
+      var on = !!(state.extras && state.extras[xi.id]);
+      extraHtml += '<button type="button" class="check-row' + (on ? ' active' : '') + '" data-extra="' + xi.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="check-left">' +
+          '<span class="box"><svg class="glyph" aria-hidden="true"><use href="#i-check"></use></svg></span>' +
+          '<span class="row-name">' + esc(xi.label) + '</span>' +
+        '</span>' +
+        '<span class="row-price">' + plus(xi.price) + '</span>' +
+      '</button>';
+    }
+    document.getElementById('extraList').innerHTML = extraHtml;
+
+    // 금액 표시 (상단 히어로 · 하단 바)
+    document.getElementById('heroLabel').textContent = '예상 금액 · ' + res.modeLabel;
+    var heroTotalEl = document.getElementById('heroTotal');
+    var totalKey = res.isCustom ? 'ask' : String(res.total);
+    var totalChanged = totalKey !== lastTotalKey;
+    lastTotalKey = totalKey;
+
+    if (res.isCustom) {
+      heroTotalEl.innerHTML = '<span class="hero-ask">별도 문의</span>';
+    } else {
+      heroTotalEl.innerHTML = fmt(res.total) + '<span class="hero-unit">원</span>';
+    }
+    if (totalChanged) {
+      heroTotalEl.classList.remove('bump');
+      void heroTotalEl.offsetWidth;
+      heroTotalEl.classList.add('bump');
+    }
+
+    document.getElementById('bbLabel').textContent = '예상 금액 · ' + res.modeLabel;
+    document.getElementById('bbTotal').textContent = res.isCustom ? '별도 문의' : won(res.total);
+
+    // 요약 태그
+    var tagsHtml = '';
+    var maxTags = 5;
+    for (var t = 0; t < res.tags.length && t < maxTags; t++) {
+      tagsHtml += '<span class="hero-tag">' + esc(res.tags[t]) + '</span>';
+    }
+    if (res.tags.length > maxTags) {
+      tagsHtml += '<span class="hero-tag">+' + (res.tags.length - maxTags) + '</span>';
+    }
+    document.getElementById('heroTags').innerHTML = tagsHtml;
+
+    // 내역
+    var bdHtml = '';
+    for (var l = 0; l < res.lines.length; l++) {
+      var ln = res.lines[l];
+      bdHtml += '<tr class="bd-row"><th scope="row" class="k">' + esc(ln.label) + '</th><td class="v">' + esc(ln.text) + '</td></tr>';
+    }
+    if (res.isCustom) {
+      if (res.total > 0) {
+        bdHtml += '<tr class="bd-row subtotal"><th scope="row" class="k">선택 옵션 합계</th><td class="v">' + won(res.total) + '</td></tr>';
+      }
+      bdHtml += '<tr class="bd-row total"><th scope="row" class="k">예상 금액</th><td class="v">별도 문의</td></tr>';
+    } else {
+      bdHtml += '<tr class="bd-row total"><th scope="row" class="k">예상 금액</th><td class="v">' + won(res.total) + '</td></tr>';
+    }
+    document.querySelector('#breakdown tbody').innerHTML = bdHtml;
+
+    // 견적 문구
+    lastQuoteText = buildQuoteText(res);
+    document.getElementById('quoteText').textContent = lastQuoteText;
+  }
+
+  /* ------------------------------------------------------------------
+     복사 버튼 처리
+     ------------------------------------------------------------------ */
+  function selectQuoteBox() {
+    var pre = document.getElementById('quoteText');
+    if (!pre) return;
+    try {
+      if (pre.scrollIntoView) pre.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var range = document.createRange();
+      range.selectNodeContents(pre);
+      var sel = window.getSelection();
+      if (sel) {
+        sel.removeAllRanges();
+        sel.addRange(range);
+      }
+    } catch (e) {}
+  }
+
+  function flashCopied(btn) {
+    if (!btn) return;
+    var label = btn.querySelector('.btn-label');
+    if (!label) return;
+    if (!btn.getAttribute('data-orig-label')) {
+      btn.setAttribute('data-orig-label', label.textContent);
+    }
+    label.textContent = '복사 완료!';
+    if (btn._flashTimer) clearTimeout(btn._flashTimer);
+    btn._flashTimer = setTimeout(function () {
+      label.textContent = btn.getAttribute('data-orig-label');
+    }, 1800);
+  }
+
+  function handleCopy(btn) {
+    var text = lastQuoteText || '';
+    if (!text) return;
+    copyText(text).then(function (ok) {
+      if (ok) {
+        showToast('견적 문구를 복사했어요. 상담 대화에 붙여넣어 주세요!');
+        flashCopied(btn);
+      } else {
+        selectQuoteBox();
+        showToast('자동 복사가 안 됐어요. 선택된 문구를 길게 눌러 복사해 주세요.');
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     이벤트
+     ------------------------------------------------------------------ */
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    if (!target || !target.closest) return;
+    var btn = target.closest('button');
+    if (!btn) return;
+
+    if (btn.hasAttribute('data-mode')) {
+      var m = btn.getAttribute('data-mode');
+      if (m === 'drill' || m === 'nodrill' || m === 'solo') {
+        state.mode = m;
+        saveState();
+        render();
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-size')) {
+      var sid = btn.getAttribute('data-size');
+      if (state.mode === 'drill') state.drillSize = sid;
+      else if (state.mode === 'nodrill') state.nodrillSize = sid;
+      else state.soloItem = sid;
+      saveState();
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-wall')) {
+      var wid = btn.getAttribute('data-wall');
+      if (state.mode === 'nodrill') state.nodrillWall = wid;
+      else state.drillWall = wid;
+      saveState();
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-bracket')) {
+      state.bracket = btn.getAttribute('data-bracket');
+      saveState();
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-eq')) {
+      var key = btn.getAttribute('data-eq');
+      var d = Number(btn.getAttribute('data-d')) || 0;
+      var prop = key === 'small' ? 'eqSmall' : key === 'big' ? 'eqBig' : key === 'ai' ? 'eqAi' : null;
+      if (prop) {
+        var next = state[prop] + d;
+        if (next < 0) next = 0;
+        if (next > MAX_COUNT) next = MAX_COUNT;
+        state[prop] = next;
+        saveState();
+        render();
+      }
+      return;
+    }
+
+    if (btn.hasAttribute('data-wire')) {
+      state.wire = btn.getAttribute('data-wire');
+      saveState();
+      render();
+      return;
+    }
+
+    if (btn.hasAttribute('data-extra')) {
+      var xid = btn.getAttribute('data-extra');
+      var nextExtras = {};
+      for (var k in state.extras) {
+        if (Object.prototype.hasOwnProperty.call(state.extras, k)) nextExtras[k] = state.extras[k];
+      }
+      if (nextExtras[xid]) delete nextExtras[xid];
+      else nextExtras[xid] = true;
+      state.extras = nextExtras;
+      saveState();
+      render();
+      return;
+    }
+
+    if (btn.id === 'btnReset') {
+      state = defaultState();
+      clearStore();
+      render();
+      showToast('견적 선택을 처음 상태로 되돌렸어요.');
+      return;
+    }
+
+    for (var i = 0; i < copyButtons.length; i++) {
+      if (btn.id === copyButtons[i]) {
+        handleCopy(btn);
+        return;
+      }
+    }
+  });
+
+  // 첫 렌더링
+  render();
+})();
+</script>
+</body>
+</html>

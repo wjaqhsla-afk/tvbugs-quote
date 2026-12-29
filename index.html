@@ -319,8 +319,9 @@
   .tile .t-price { font-size: 12.5px; color: var(--quiet); line-height: 1.35; }
   .tile.active .t-price { color: var(--on-key); opacity: .78; }
   .tile.wide { grid-column: 1 / -1; }
+  .tile:disabled, .tile.is-off { opacity: .42; cursor: default; }
   @media (hover: hover) {
-    .tile:hover:not(.active) { background: var(--fill-strong); }
+    .tile:hover:not(.active):not(:disabled) { background: var(--fill-strong); }
   }
 
   /* ---------- Step badges ---------- */
@@ -862,7 +863,7 @@
           <span class="cmp-chip">구멍 없이 거치</span>
           <span class="cmp-body">
             <span class="cmp-name">무타공 설치</span>
-            <span class="cmp-sub">전용 브라켓으로 깔끔하게 · 259,000원~</span>
+            <span class="cmp-sub">전용 브라켓으로 깔끔하게 · 219,000원~</span>
           </span>
         </button>
       </div>
@@ -874,7 +875,7 @@
           <span class="sec-note" id="sizeNote">콘크리트 벽 · 브라켓 보유 기준</span>
         </div>
         <div class="grid" id="sizeGrid"></div>
-        <div class="notice hidden" id="sizeNotice">90~100인치 대형 TV는 현장 확인 후 별도 견적으로 안내드려요. 아래 옵션을 함께 선택해 두시면 상담이 빨라져요.</div>
+        <div class="notice hidden" id="sizeNotice">90~100인치 대형 TV는 가벽 시공이 불가해요. 표시 금액은 예상 견적이며 현장 확인 후 최종 금액이 확정돼요.</div>
       </section>
 
       <section class="card" id="wallCard">
@@ -987,7 +988,7 @@
           </button>
         </div>
         <div class="grid" id="bracketGrid"></div>
-        <p class="hint">카드를 누르면 TV 크기에 맞는 브라켓이 선택돼요. TV에 들어 있던 브라켓이 있으면 ‘브라켓 보유’를 골라 주세요.</p>
+        <p class="hint">카드를 누르면 TV 크기에 맞는 브라켓이 선택돼요. TV에 들어 있던 브라켓이 있으면 ‘브라켓 보유’를 골라 주세요. 선택한 TV 크기에 맞지 않는 브라켓은 고를 수 없어요.</p>
       </section>
 
       <section class="card" id="equipCard">
@@ -1020,7 +1021,7 @@
       <section class="card" id="summaryCard">
         <div class="sec-head">
           <h2 class="sec-title">예상 견적 내역</h2>
-          <span class="sec-note">2026년 12월 단가 기준</span>
+          <span class="sec-note">2026년 12월 30일 단가 기준</span>
         </div>
         <table class="bd" id="breakdown">
           <tbody></tbody>
@@ -1060,7 +1061,7 @@
       </section>
 
       <p class="footnote">
-        · 표시된 금액은 2026년 12월 기준 단가로 계산한 예상 금액이에요.<br>
+        · 표시된 금액은 2026년 12월 30일 기준 단가로 계산한 예상 금액이에요.<br>
         · 현장 벽면과 설치 환경을 확인한 뒤 최종 금액이 확정돼요.<br>
         · 무타공 설치에는 작은 네모 장비 2대 숨김 · 상하 각도 브라켓 · 랜선 매립이 기본 포함돼요.<br>
         · 시공 후 이사 가실 때까지 하자 무상 보증 · 일요일 정기휴무 · 상담 연중무휴<br>
@@ -1104,22 +1105,22 @@
   }
 
   /* ------------------------------------------------------------------
-     단가 데이터 (2026-12-15 가격표 기준)
+     단가 데이터 (2026-12-30 가격표 기준)
      ------------------------------------------------------------------ */
   var DATA = {
     drillSizes: [
       { id: 'd59', label: '59인치 이하', price: 39000 },
       { id: 'd69', label: '60~69인치', price: 49000 },
-      { id: 'd79', label: '70~79인치', price: 59000 },
-      { id: 'd89', label: '80~89인치', price: 69000 },
-      { id: 'd100', label: '90~100인치', price: null }
+      { id: 'd79', label: '70~79인치', price: 59000, note: 'TV 거치 시 도와주실 분 필요' },
+      { id: 'd89', label: '80~89인치', price: 69000, note: 'TV 거치 시 도와주실 분 필요' },
+      { id: 'd100', label: '90~100인치', price: 249000, note: '가벽 불가' }
     ],
     nodrillSizes: [
-      { id: 'n65', label: '40~65인치', price: 259000 },
-      { id: 'n79', label: '70~79인치', price: 279000 },
-      { id: 'n89', label: '80~89인치', price: 299000 },
-      { id: 'nre', label: '재설치', price: 119000, sub: '티비벅스 고객 한정' },
-      { id: 'n100', label: '90~100인치', price: null }
+      { id: 'n65', label: '40~65인치', price: 219000 },
+      { id: 'n79', label: '70~79인치', price: 239000, note: 'TV 거치 시 도와주실 분 필요' },
+      { id: 'n89', label: '80~89인치', price: 259000, note: 'TV 거치 시 도와주실 분 필요' },
+      { id: 'nre', label: '재설치', price: 149000, sub: '티비벅스 고객 한정' },
+      { id: 'n100', label: '90~100인치', price: 459000, note: '가벽 불가' }
     ],
     soloItems: [
       { id: 's_wire', label: '선정리 단독', price: 49000, sub: '작은 네모 장비 2대 기준' },
@@ -1131,14 +1132,15 @@
     ],
     nodrillWalls: [
       { id: 'nw_norm', label: '일반 벽', price: 0 },
-      { id: 'nw_fake', label: '가벽', price: 50000, sub: '하단 콘센트 불가', short: '가벽' },
+      { id: 'nw_fake', label: '가벽', price: 50000, short: '가벽', sub: '하단 콘센트 불가',
+        bySize: { n65: 50000, n79: 70000, n89: 100000, n100: null, nre: 50000 } },
       { id: 'nw_outlet', label: '하단 콘센트', price: 100000, sub: '가벽 불가', short: '하단 콘센트' }
     ],
     brackets: [
       { id: 'b_none', label: '브라켓 보유', price: 0 },
       { id: 'b_65ud', label: '40~65인치 상하', price: 30000 },
       { id: 'b_65full', label: '40~65인치 상하좌우', price: 60000 },
-      { id: 'b_79ud', label: '70~79인치 상하', price: 50000 },
+      { id: 'b_79ud', label: '70~89인치 상하', price: 50000 },
       { id: 'b_79full', label: '70~79인치 상하좌우', price: 80000 },
       { id: 'b_100full', label: '80~100인치 상하좌우', price: 120000 },
       { id: 'b_tcl', label: 'TCL 86~100인치 상하좌우', price: 160000 }
@@ -1146,7 +1148,7 @@
     equips: [
       { id: 'small', label: '작은 네모 장비', sub: '셋탑박스 · 공유기', price: 10000 },
       { id: 'big', label: '큰 네모 장비', sub: '닌텐도 · 플스 · 원커넥터', price: 20000 },
-      { id: 'ai', label: 'AI 셋탑', sub: '지니 · 누구 · 클로바', price: 20000 }
+      { id: 'ai', label: 'AI 셋탑 박스', sub: '지니 · 누구 · 클로바', price: 20000 }
     ],
     wires: [
       { id: 'wire_none', label: '없음', price: 0 },
@@ -1154,10 +1156,10 @@
       { id: 'wire_both', label: '전기+랜선 매립', price: 60000 }
     ],
     extras: [
-      { id: 'sb_conc', label: '사운드바 보유 설치 (콘크리트)', price: 20000 },
-      { id: 'sb_tile', label: '사운드바 보유 설치 (대리석·석고보드)', price: 30000 },
+      { id: 'sb_conc', label: '사운드바 브라켓 보유 설치 (콘크리트)', price: 20000 },
+      { id: 'sb_tile', label: '사운드바 브라켓 보유 설치 (대리석·석고보드)', price: 30000 },
       { id: 'sb_buy', label: '사운드바 본사 브라켓 구매 설치', price: 50000 },
-      { id: 'led_own', label: 'LED시계 보유 매립', price: 50000 },
+      { id: 'led_own', label: 'LED시계 보유 매립 설치', price: 50000 },
       { id: 'led_buy', label: 'LED시계(루나리스) 구매 설치', price: 150000 },
       { id: 'move_rm', label: '집 안 내 이동 철거', price: 20000 }
     ]
@@ -1282,7 +1284,29 @@
         if (o.extras[id] === true) s.extras[id] = true;
       }
     }
+    if (wallPriceOf(pick(DATA.nodrillWalls, s.nodrillWall), s.nodrillSize) === null) s.nodrillWall = 'nw_norm';
+    if (!bracketFits(s.bracket, s.drillSize)) s.bracket = 'b_none';
     return s;
+  }
+
+  // 가벽 무타공은 TV 크기별 추가금이 다르고, 90~100인치는 가벽 시공 불가(null)
+  function wallPriceOf(w, nodrillSize) {
+    if (!w) return 0;
+    if (w.bySize) {
+      var p = w.bySize[nodrillSize];
+      return (p === undefined) ? w.price : p;
+    }
+    return w.price;
+  }
+
+  // 타공 브라켓 적용 TV 크기 (2026-12-30 가격표 기준)
+  function bracketFits(bracketId, drillSize) {
+    if (bracketId === 'b_none') return true;
+    if (bracketId === 'b_65ud' || bracketId === 'b_65full') return drillSize === 'd59' || drillSize === 'd69';
+    if (bracketId === 'b_79ud') return drillSize === 'd79' || drillSize === 'd89';
+    if (bracketId === 'b_79full') return drillSize === 'd79';
+    if (bracketId === 'b_100full' || bracketId === 'b_tcl') return drillSize === 'd89' || drillSize === 'd100';
+    return true;
   }
 
   function saveState() {
@@ -1338,9 +1362,11 @@
       }
 
       var nw = pick(DATA.nodrillWalls, s.nodrillWall);
+      var nwPrice = wallPriceOf(nw, ns.id);
+      if (nwPrice === null) { nw = DATA.nodrillWalls[0]; nwPrice = 0; }
       info.wall = nw.sub ? nw.label + ' (' + nw.sub + ')' : nw.label;
-      if (nw.price > 0) {
-        lines.push({ label: '벽면 추가 · ' + info.wall, text: plus(nw.price), amount: nw.price });
+      if (nwPrice > 0) {
+        lines.push({ label: '벽면 추가 · ' + info.wall, text: plus(nwPrice), amount: nwPrice });
         tags.push(nw.short || nw.label);
       }
     } else {
@@ -1524,9 +1550,9 @@
   var lastTotalKey = '';
   var copyButtons = ['btnCopyHero', 'btnCopyQuote', 'btnCopyBar'];
 
-  function tileHtml(attr, it, active, sub, extraClass, thumb, note) {
-    return '<button type="button" class="tile' + (thumb ? ' has-thumb' : '') + (extraClass ? ' ' + extraClass : '') + (active ? ' active' : '') + '" ' +
-      attr + '="' + it.id + '" aria-pressed="' + (active ? 'true' : 'false') + '">' +
+  function tileHtml(attr, it, active, sub, extraClass, thumb, note, disabled) {
+    return '<button type="button" class="tile' + (thumb ? ' has-thumb' : '') + (extraClass ? ' ' + extraClass : '') + (disabled ? ' is-off' : '') + (active ? ' active' : '') + '" ' +
+      attr + '="' + it.id + '" aria-pressed="' + (active ? 'true' : 'false') + '"' + (disabled ? ' disabled aria-disabled="true"' : '') + '>' +
       (thumb ? '<span class="tile-thumb" aria-hidden="true">' + thumb + '</span>' : '') +
       '<span class="tile-copy">' +
         '<span class="t-name">' + esc(it.label) + '</span>' +
@@ -1580,8 +1606,9 @@
       } else {
         subText = won(it.price) + (it.sub ? ' · ' + it.sub : '');
       }
+      if ((it.id === 'd100' || it.id === 'n100') && it.id === activeSize) customSelected = true;
       var wideSize = (it.id === 'd100' || it.id === 'n100') ? ' wide' : '';
-      sizeHtml += tileHtml('data-size', it, it.id === activeSize, subText, wideSize);
+      sizeHtml += tileHtml('data-size', it, it.id === activeSize, subText, wideSize, null, it.note || null);
     }
     document.getElementById('sizeGrid').innerHTML = sizeHtml;
     document.getElementById('sizeNotice').classList.toggle('hidden', !customSelected);
@@ -1596,14 +1623,17 @@
     var wallHtml = '';
     for (var w = 0; w < wallList.length; w++) {
       var wi = wallList[w];
+      var wiPrice = (state.mode === 'nodrill') ? wallPriceOf(wi, state.nodrillSize) : wi.price;
+      var wiOff = (wiPrice === null);
       var wSub;
-      if (wi.price === 0) wSub = '기본 (0원)';
-      else wSub = plus(wi.price) + (wi.sub ? ' · ' + wi.sub : '');
+      if (wiOff) wSub = '90~100인치 시공 불가';
+      else if (wiPrice === 0) wSub = '기본 (0원)';
+      else wSub = plus(wiPrice) + (wi.sub ? ' · ' + wi.sub : '');
       var wv = WALL_VISUAL[wi.id] || {};
       var wThumb = '';
       if (wv.img) wThumb = imgTag(wv.img, 280, '', true);
       else if (wv.icon) wThumb = '<svg aria-hidden="true"><use href="#i-' + wv.icon + '"></use></svg>';
-      wallHtml += tileHtml('data-wall', wi, wi.id === activeWall, wSub, '', wThumb, wv.note || '');
+      wallHtml += tileHtml('data-wall', wi, wi.id === activeWall, wSub, '', wThumb, wv.note || '', wiOff);
     }
     document.getElementById('wallGrid').innerHTML = wallHtml;
 
@@ -1612,7 +1642,8 @@
     for (var b = 0; b < DATA.brackets.length; b++) {
       var bi = DATA.brackets[b];
       var bWide = (b === DATA.brackets.length - 1) ? ' wide' : '';
-      bracketHtml += tileHtml('data-bracket', bi, bi.id === state.bracket, bi.price === 0 ? '0원' : plus(bi.price), bWide);
+      var bOff = !bracketFits(bi.id, state.drillSize);
+      bracketHtml += tileHtml('data-bracket', bi, bi.id === state.bracket, bi.price === 0 ? '0원' : plus(bi.price), bWide, null, bOff ? '이 TV 크기에는 선택 불가' : null, bOff);
     }
     document.getElementById('bracketGrid').innerHTML = bracketHtml;
 
@@ -1826,8 +1857,14 @@
 
     if (btn.hasAttribute('data-size')) {
       var sid = btn.getAttribute('data-size');
-      if (state.mode === 'drill') state.drillSize = sid;
-      else if (state.mode === 'nodrill') state.nodrillSize = sid;
+      if (state.mode === 'drill') {
+        state.drillSize = sid;
+        if (!bracketFits(state.bracket, sid)) state.bracket = 'b_none';
+      }
+      else if (state.mode === 'nodrill') {
+        state.nodrillSize = sid;
+        if (wallPriceOf(pick(DATA.nodrillWalls, state.nodrillWall), state.nodrillSize) === null) state.nodrillWall = 'nw_norm';
+      }
       else state.soloItem = sid;
       saveState();
       render();
@@ -1856,7 +1893,7 @@
       var btarget = null;
       if (bkind === 'tilt') {
         if (bsz === 'd59' || bsz === 'd69') btarget = 'b_65ud';
-        else if (bsz === 'd79') btarget = 'b_79ud';
+        else if (bsz === 'd79' || bsz === 'd89') btarget = 'b_79ud';
       } else {
         if (bsz === 'd59' || bsz === 'd69') btarget = 'b_65full';
         else if (bsz === 'd79') btarget = 'b_79full';
@@ -1868,7 +1905,7 @@
         render();
         showToast(pick(DATA.brackets, btarget).label + ' 브라켓을 선택했어요.');
       } else {
-        showToast('80인치 이상은 상하좌우(풀모션)형 브라켓만 있어요.');
+        showToast('90인치 이상은 상하좌우(풀모션)형 브라켓만 있어요.');
       }
       return;
     }

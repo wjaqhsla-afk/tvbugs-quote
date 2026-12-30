@@ -697,6 +697,68 @@
     padding: 0 4px;
   }
 
+  /* ---------- 상담 정보 (consult) ---------- */
+  .consult-card { gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 7px; }
+  .field-label { font-size: 14px; font-weight: 800; letter-spacing: -0.015em; line-height: 1.35; }
+  .field-label .opt { font-weight: 600; color: var(--quiet); }
+  .field-input {
+    width: 100%;
+    max-width: 100%;
+    min-height: 50px;
+    padding: 13px 14px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    transition: border-color 140ms ease-out, background 140ms ease-out;
+  }
+  .field-input::placeholder { color: var(--faint); opacity: 1; }
+  .field-input:focus { outline: none; border-color: var(--focus); background: var(--card); }
+  .field-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+  textarea.field-input { min-height: 92px; resize: vertical; }
+  input[type="date"].field-input { min-width: 0; }
+  input[type="date"].field-input::-webkit-date-and-time-value { text-align: left; }
+  input[type="date"].field-input::-webkit-calendar-picker-indicator { opacity: .65; cursor: pointer; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--fill);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    transition: background 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  .chip.active { background: var(--key); border-color: var(--key); color: var(--on-key); }
+  @media (hover: hover) {
+    .chip:hover:not(.active) { background: var(--fill-strong); }
+  }
+  .consult-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 11px 13px;
+    border-radius: 13px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .consult-tip .glyph { width: 16px; height: 16px; margin-top: 1px; }
+
   /* ---------- Bottom bar (mobile) ---------- */
   .bottombar {
     position: fixed;
@@ -739,7 +801,7 @@
     background: var(--toast);
     color: var(--toast-text);
     padding: 11px 18px;
-    border-radius: 999px;
+    border-radius: 16px;
     font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
@@ -1015,6 +1077,33 @@
         </div>
         <div class="list" id="extraList"></div>
       </section>
+
+      <section class="card consult-card" id="consultCard">
+        <div class="sec-head">
+          <h2 class="sec-title"><span class="step-badge" data-step>STEP 8</span>상담 정보</h2>
+          <span class="sec-note">선택 입력 · 비워도 복사돼요</span>
+        </div>
+        <div class="field">
+          <label class="field-label" for="consultRegion">설치 지역 (동/아파트)</label>
+          <input class="field-input" type="text" id="consultRegion" name="consultRegion" placeholder="예) 강서구 마곡동 OO아파트" autocomplete="off" maxlength="80" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label class="field-label" for="consultDate">희망 날짜 <span class="opt">(선택 · 일정은 상담 후 확정)</span></label>
+          <input class="field-input" type="date" id="consultDate" name="consultDate">
+        </div>
+        <div class="field">
+          <label class="field-label" for="consultNote">추가로 알려주실 내용 <span class="opt">(선택)</span></label>
+          <textarea class="field-input" id="consultNote" name="consultNote" rows="3" placeholder="예) 벽면 사진을 보내드릴게요 / 엘리베이터가 없어요" maxlength="300"></textarea>
+          <div class="chips" id="consultChips" role="group" aria-label="자주 쓰는 내용 빠른 입력">
+            <button type="button" class="chip" data-chip="벽면 사진 같이 보낼게요" aria-pressed="false">벽면 사진 같이 보낼게요</button>
+            <button type="button" class="chip" data-chip="엘리베이터 없음" aria-pressed="false">엘리베이터 없음</button>
+            <button type="button" class="chip" data-chip="주말·저녁 희망" aria-pressed="false">주말·저녁 희망</button>
+            <button type="button" class="chip" data-chip="기존 TV 있음" aria-pressed="false">기존 TV 있음</button>
+            <button type="button" class="chip" data-chip="주차 안내 필요" aria-pressed="false">주차 안내 필요</button>
+          </div>
+        </div>
+        <p class="consult-tip"><svg class="glyph" aria-hidden="true"><use href="#i-shield"></use></svg><span>견적 확인만 하셔도 괜찮아요 · 비워 두셔도 그대로 복사할 수 있어요 · 현장 확인 후 추가 비용이 발생할 수 있어요</span></p>
+      </section>
     </div>
 
     <div class="col-side">
@@ -1038,7 +1127,8 @@
           <svg class="glyph" aria-hidden="true"><use href="#i-copy"></use></svg>
           <span class="btn-label">견적 문구 복사하기</span>
         </button>
-        <p class="hint">보내기 전에 지역(동/아파트)과 희망 날짜·시간을 적어 주세요. (일정은 확정 아니며 기사님과 상담 후 결정)</p>
+        <p class="hint">복사한 문구를 채팅창에 붙여넣고 설치할 벽면·콘센트 사진을 함께 보내 주시면 가장 빠르게 확정돼요.</p>
+        <p class="hint">‘상담 정보’에 적은 설치 지역·희망 날짜·추가 내용이 이 문구에 함께 담겨요. 일정은 확정 아니며 기사님과 상담 후 결정돼요.</p>
       </section>
 
       <section class="card contact-card">
@@ -1211,8 +1301,18 @@
     eqBig: 0,
     eqAi: 0,
     wire: 'wire_none',
-    extras: {}
+    extras: {},
+    consultRegion: '',
+    consultDate: '',
+    consultNote: ''
   };
+
+  var CONSULT_FIELDS = ['consultRegion', 'consultDate', 'consultNote'];
+  var NOTE_MAX = 300;
+
+  function clampText(v, max) {
+    return (typeof v === 'string') ? v.slice(0, max) : '';
+  }
 
   function pick(arr, id) {
     for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i];
@@ -1239,7 +1339,10 @@
       eqBig: 0,
       eqAi: 0,
       wire: DEFAULTS.wire,
-      extras: {}
+      extras: {},
+      consultRegion: '',
+      consultDate: '',
+      consultNote: ''
     };
   }
 
@@ -1286,6 +1389,9 @@
     }
     if (wallPriceOf(pick(DATA.nodrillWalls, s.nodrillWall), s.nodrillSize) === null) s.nodrillWall = 'nw_norm';
     if (!bracketFits(s.bracket, s.drillSize)) s.bracket = 'b_none';
+    s.consultRegion = clampText(o.consultRegion, 80);
+    s.consultDate = /^\d{4}-\d{2}-\d{2}$/.test(o.consultDate) ? o.consultDate : '';
+    s.consultNote = clampText(o.consultNote, NOTE_MAX);
     return s;
   }
 
@@ -1443,6 +1549,15 @@
   /* ------------------------------------------------------------------
      상담용 견적 문구
      ------------------------------------------------------------------ */
+  function fmtDateKo(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+    if (isNaN(d.getTime())) return '';
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 (' + wk + ')';
+  }
+
   function buildQuoteText(r) {
     var L = [];
     L.push('[티비벅스 남서울센터 · 벽걸이TV 설치 예상 견적]');
@@ -1478,9 +1593,13 @@
     L.push('※ 시공 후 이사 가실 때까지 하자 무상 보증');
     L.push('※ 일요일 정기휴무 · 상담 연중무휴');
     L.push('');
-    L.push('[보내실 내용]');
-    L.push('· 지역(동/아파트):');
-    L.push('· 희망 날짜·시간 (확정 아님 · 기사님과 상담 후 결정):');
+    L.push('[상담 정보]');
+    var region = String(state.consultRegion || '').trim();
+    var dateKo = fmtDateKo(state.consultDate || '');
+    var note = String(state.consultNote || '').trim();
+    L.push('· 설치 지역 (동/아파트): ' + (region || '미입력'));
+    L.push('· 희망 날짜: ' + (dateKo ? dateKo + ' · ' : '미정 · ') + '확정 아님 · 기사님과 상담 후 결정');
+    L.push('· 추가로 알려주실 내용: ' + (note ? note.replace(/\r?\n/g, ' / ') : '없음'));
     return L.join('\n');
   }
 
@@ -1534,14 +1653,88 @@
      토스트
      ------------------------------------------------------------------ */
   var toastTimer = null;
-  function showToast(msg) {
+  function showToast(msg, ms) {
     var el = document.getElementById('toast');
     if (!el) return;
     el.textContent = msg;
     el.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2400);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
   }
+
+  /* ------------------------------------------------------------------
+     상담 정보 입력 (지역 · 희망 날짜 · 추가 내용 · 빠른 입력 칩)
+     ------------------------------------------------------------------ */
+  function syncConsultInputs() {
+    for (var i = 0; i < CONSULT_FIELDS.length; i++) {
+      var el = document.getElementById(CONSULT_FIELDS[i]);
+      if (el) el.value = state[CONSULT_FIELDS[i]] || '';
+    }
+  }
+
+  function noteLines() {
+    var raw = state.consultNote || '';
+    if (!raw) return [];
+    var parts = raw.split('\n');
+    var out = [];
+    for (var i = 0; i < parts.length; i++) {
+      var t = parts[i].trim();
+      if (t) out.push(t);
+    }
+    return out;
+  }
+
+  function syncChips() {
+    var chips = document.querySelectorAll('[data-chip]');
+    var lines = noteLines();
+    for (var i = 0; i < chips.length; i++) {
+      var txt = chips[i].getAttribute('data-chip');
+      var on = lines.indexOf(txt) >= 0;
+      chips[i].classList.toggle('active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
+
+  function toggleChip(txt) {
+    var lines = noteLines();
+    var idx = lines.indexOf(txt);
+    if (idx >= 0) lines.splice(idx, 1);
+    else lines.push(txt);
+    var next = lines.join('\n');
+    if (next.length > NOTE_MAX) {
+      showToast('추가 내용은 ' + NOTE_MAX + '자까지 적을 수 있어요.');
+      return;
+    }
+    state.consultNote = next;
+    var el = document.getElementById('consultNote');
+    if (el) el.value = next;
+    saveState();
+    syncChips();
+    refreshQuote();
+  }
+
+  function refreshQuote() {
+    var res = calc(state);
+    lastQuoteText = buildQuoteText(res);
+    var el = document.getElementById('quoteText');
+    if (el) el.textContent = lastQuoteText;
+  }
+
+  function handleConsultInput(e) {
+    var id = e.target && e.target.id;
+    if (!id || CONSULT_FIELDS.indexOf(id) < 0) return;
+    var el = e.target;
+    var v = String(el.value || '');
+    if (id === 'consultNote' && v.length > NOTE_MAX) { v = v.slice(0, NOTE_MAX); el.value = v; }
+    if (id === 'consultDate' && v && !/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+    state[id] = v;
+    saveState();
+    if (id === 'consultNote') syncChips();
+    refreshQuote();
+  }
+  document.addEventListener('input', handleConsultInput);
+  document.addEventListener('change', handleConsultInput);
+
 
   /* ------------------------------------------------------------------
      렌더링
@@ -1788,6 +1981,8 @@
       stepNo++;
       badges[sb].textContent = 'STEP ' + stepNo;
     }
+
+    syncChips();
   }
 
   /* ------------------------------------------------------------------
@@ -1827,7 +2022,7 @@
     if (!text) return;
     copyText(text).then(function (ok) {
       if (ok) {
-        showToast('견적 문구를 복사했어요. 상담 대화에 붙여넣어 주세요!');
+        showToast('복사 완료! 채팅창에 붙여넣고 설치할 벽면·콘센트 사진도 같이 보내 주시면 가장 빠르게 확정돼요.', 4200);
         flashCopied(btn);
       } else {
         selectQuoteBox();
@@ -1925,6 +2120,11 @@
       return;
     }
 
+    if (btn.hasAttribute('data-chip')) {
+      toggleChip(btn.getAttribute('data-chip'));
+      return;
+    }
+
     if (btn.hasAttribute('data-wire')) {
       state.wire = btn.getAttribute('data-wire');
       saveState();
@@ -1949,6 +2149,7 @@
     if (btn.id === 'btnReset') {
       state = defaultState();
       clearStore();
+      syncConsultInputs();
       render();
       showToast('견적 선택을 처음 상태로 되돌렸어요.');
       return;
@@ -1964,6 +2165,8 @@
 
   // 첫 렌더링
   render();
+  syncConsultInputs();
+  syncChips();
 })();
 </script>
 </body>
